@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalp Animasyonu</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff6b81, #f8a5c2);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #heart {
+            font-size: 60px;
+            margin-top: 200px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        #message {
+            margin-top: 30px;
+            font-size: 28px;
+            opacity: 0;
+            transition: opacity 1s;
+            color: white;
+        }
+
+        #finalMessage {
+            font-size: 50px;
+            margin-top: 40px;
+            opacity: 0;
+            color: white;
+            font-weight: bold;
+            transition: opacity 2s;
+        }
+
+        #bgText {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            font-size: 22px;
+            color: white;
+            opacity: 0.3;
+            animation: fadeText 6s infinite;
+        }
+
+        @keyframes fadeText {
+            0%, 100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart">❤️</div>
+    <div id="message"></div>
+    <div id="finalMessage">Seni kocaman seviyorum ❤️</div>
+    <div id="bgText">❤️</div>
+
+    <script>
+        const compliments = [
+            'Sen harikasın ❤️',
+            'Çok güzelsin 🌹',
+            'Gülüşün yetiyor 💖',
+            'Dünyamı aydınlatıyorsun ✨',
+            'Sen bir tanesin 😍',
+            'Kalbim seninle 💘',
+            'Varlığın yetiyor 💝',
+            'En değerlimsin 🌼',
+            'İyi ki varsın 🥰',
+            'Seni çok seviyorum ❤️'
+        ];
+
+        const bgWords = [
+            'Çok güzelsin 💖',
+            'Harikasın ✨',
+            'Bir tanemsin 😍',
+            'Güzel gözlüm 🌸',
+            'Gözlerin çok güzel 👁️❤️',
+            'Güzel gülüşlüm 😄',
+            'Sevdiceğim 💕'
+        ];
+
+        let count = 0;
+        const heart = document.getElementById('heart');
+        const msg = document.getElementById('message');
+        const final = document.getElementById('finalMessage');
+        const bgText = document.getElementById('bgText');
+
+        heart.addEventListener('click', () => {
+            if (count < compliments.length) {
+                heart.style.transform = `scale(${1 + count * 0.1})`;
+                msg.textContent = compliments[count];
+                msg.style.opacity = 1;
+                count++;
+            } else {
+                heart.style.display = 'none';
+                msg.style.opacity = 0;
+                final.style.opacity = 1;
+            }
+        });
+
+        setInterval(() => {
+            bgText.textContent = bgWords[Math.floor(Math.random() * bgWords.length)];
+        }, 3000);
+    </script>
+
+</body>
+</html>
